@@ -156,9 +156,9 @@ class AgentCallService {
             const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
             const peerConfig = {
                 host: window.location.hostname,
-                port: isLocalhost ? window.location.port || 3000 : 443,
-                path: '/peerjs',
-                secure: !isLocalhost,
+                port: isLocalhost ? (window.location.port || 3000) : 443,
+                path: '/peerjs/',
+                secure: window.location.protocol === 'https:',
                 debug: 2,
                 config: {
                     iceServers: [

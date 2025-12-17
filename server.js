@@ -410,7 +410,7 @@ const server = app.listen(PORT, () => {
 
 // Create PeerJS server
 const peerServer = ExpressPeerServer(server, {
-  path: '/peerjs',
+  path: '/',
   allow_discovery: true
 });
 
