@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kamdi24 - Agent Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/agent.css">
+</head>
+<body class="agent-body">
+    <div class="agent-app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-fire"></i>
+                    <span>kamdi24</span>
+                </div>
+                <span class="badge">Agent</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-th-large"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="calls">
+                    <i class="fas fa-phone-alt"></i>
+                    <span>Active Call</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="agent-status-selector">
+                    <label>Status</label>
+                    <select id="agent-status-select">
+                        <option value="available">🟢 Available</option>
+                        <option value="busy">🔴 Busy</option>
+                        <option value="away">🟡 Away</option>
+                    </select>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="agent-main">
+            <!-- Login Screen -->
+            <div id="login-screen" class="agent-screen active">
+                <div class="login-card">
+                    <div class="login-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h1>Agent Login</h1>
+                    <p>Enter your name to start receiving customer calls</p>
+                    
+                    <div class="login-form">
+                        <div class="input-group">
+                            <label for="agent-name">Agent Name</label>
+                            <input type="text" id="agent-name" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <button id="login-btn" class="primary-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Start Working</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Screen -->
+            <div id="dashboard-screen" class="agent-screen">
+                <div class="dashboard-header">
+                    <h1>Dashboard</h1>
+                    <div class="agent-info">
+                        <span class="agent-name-display">Agent</span>
+                        <span class="status-badge available" id="current-status-badge">Available</span>
+                    </div>
+                </div>
+                
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon blue">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-waiting">0</span>
+                            <span class="stat-label">Customers Waiting</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon green">
+                            <i class="fas fa-user-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-available">0</span>
+                            <span class="stat-label">Agents Available</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon orange">
+                            <i class="fas fa-phone-volume"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-active">0</span>
+                            <span class="stat-label">Active Calls</span>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon purple">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value" id="stat-total-agents">0</span>
+                            <span class="stat-label">Total Agents</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Queue Section -->
+                <div class="queue-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-list"></i> Customer Queue</h2>
+                        <span class="queue-count" id="queue-count">0 waiting</span>
+                    </div>
+                    <div class="queue-list" id="queue-list">
+                        <div class="empty-queue">
+                            <i class="fas fa-inbox"></i>
+                            <p>No customers waiting</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Incoming Call Notification -->
+                <div id="incoming-call-notification" class="incoming-notification hidden">
+                    <div class="notification-content">
+                        <div class="caller-avatar pulse">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="caller-info">
+                            <h3>Incoming Call</h3>
+                            <p id="caller-name">Customer</p>
+                            <span class="call-type-badge" id="call-type-badge">
+                                <i class="fas fa-video"></i> Video Call
+                            </span>
+                        </div>
+                        <div class="notification-actions">
+                            <button id="accept-call-btn" class="accept-btn">
+                                <i class="fas fa-phone"></i>
+                                <span>Accept</span>
+                            </button>
+                            <button id="decline-call-btn" class="decline-btn">
+                                <i class="fas fa-phone-slash"></i>
+                                <span>Decline</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call Screen -->
+            <div id="call-screen" class="agent-screen">
+                <div class="call-header">
+                    <div class="call-info">
+                        <h2><i class="fas fa-phone-alt"></i> Active Call</h2>
+                        <div class="call-timer-display">
+                            <i class="fas fa-clock"></i>
+                            <span id="agent-call-duration">00:00</span>
+                        </div>
+                    </div>
+                    <div class="customer-info">
+                        <span class="customer-name" id="current-customer-name">Customer</span>
+                    </div>
+                </div>
+                
+                <div class="agent-call-container">
+                    <div class="agent-video-grid">
+                        <!-- Remote Video (Customer) -->
+                        <div class="agent-video-wrapper">
+                            <video id="agent-remote-video" autoplay playsinline></video>
+                            <audio id="agent-remote-audio" autoplay></audio>
+                            <div class="video-placeholder" id="agent-remote-placeholder">
+                                <i class="fas fa-user"></i>
+                                <span>Customer</span>
+                            </div>
+                            <div class="video-label">
+                                <span id="customer-label">Customer</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Local Video (Agent) -->
+                        <div class="agent-video-wrapper small">
+                            <video id="agent-local-video" autoplay playsinline muted></video>
+                            <div class="video-placeholder" id="agent-local-placeholder">
+                                <i class="fas fa-user-tie"></i>
+                                <span>You</span>
+                            </div>
+                            <div class="video-label">You</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Call Controls -->
+                    <div class="agent-call-controls">
+                        <button id="agent-toggle-video-btn" class="control-btn" title="Toggle Video">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button id="agent-toggle-audio-btn" class="control-btn" title="Toggle Audio">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="agent-toggle-screen-btn" class="control-btn" title="Share Screen">
+                            <i class="fas fa-desktop"></i>
+                        </button>
+                        <button id="agent-end-call-btn" class="control-btn end-call" title="End Call">
+                            <i class="fas fa-phone-slash"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Ringtone Audio -->
+    <audio id="ringtone" loop>
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2teleQsMUI3SuXNGABh4u+7PZQAAPKDz8Y4pAAhuxebJOAAAWrzu5EgAACuK6+Z4FwAAjN/ql0MAAFq79OdwAABClOznfxYAAH/e6ptLAABbtvPnbQAAQ4/q6H0UAABy2umdPwAAWrL35HEAADyK7OuAFAAAdNTpnz0AAF6v+OR2AAA2iO3shBMAAG/S6Z86AABfrvzkeQAANIfu7ogSAABu0OifOAAAYa7+5HoAADOH8e6HEQAAbM7pnzUAAGOs/uV7AAAxhvLuiBAAAGrM6aAyAABlq/7lfAAAMIX07okPAABpyumgLwAAZqr+5X0AAC+E9e+JDgAAZ8jpoC0AAGip/uV9AAAtg/bviA0AAGbG6aArAABpp/7lfgAALIL374gMAABkxOqgKQAAaqb+5n4AACuC+O+IDAAAYsPqoCcAAGul/uZ/AAAqgfnvhwsAAGHB6qEkAABspP7mfwAAKYD674cKAABgv+uhIgAAbKT+5oAAASeA++6GCgAAXr3roSAAAG2j/+aAAAAmf/zuhhkAAF276qEeAABto//mgAAAJX/87YUYAABcueqhHAAAbqL/5oEAACV++uZiDgAAW7fqoh4AAG+i/+aCAAAdguzmYg0AAFq16qIcAABvoP/mhAAAHYHq5mIMAAAYtOuiGwAAb6D/5oMAABSD6OZjCgAAWrProhkAAG+g/+aEAAAUgufmYggAAFix66MXAABvn//mhQAAFIHm5mIHAABYsOujFgAAb5//5oUAABSB5eZiBQAAWK/royAAAG+f/+aGAAAVgOXmYgQAAFit66QfAABvnv/mhwAAFIDk5mIDAAAXrOykHQAAcJ7/54cAABWA4+ZjPgAAWKvspBwAAG+e/+aIAAAVf+PmYz0AAFiq7KQaAABwnv/niQAAFn7i5mM8AABYqeylGQAAcJ3/54oAABZ94eZkOwAAWKjspRcAAHCd/+eLAAAWfODmZDoAAFin7aUWAAAXnP/mjAAAFnzf5mU5AABXpuylFAAAcJz+548AABZ73+ZlOAAAV6XtphMAAHCb/uiQAAAWet7mZjcAAFek7aYRAAAYm/7nkQAAFnne5mY2AABXo+6mEAAAcJr+6JIAABd43eZnNQAAV6LuphMAABia/ueUAAAXd9zmaDQAAFah7qcRAABwmf7pmQAAF3bb5mg0AAA=" type="audio/wav">
+    </audio>
+
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="js/agent.js"></script>
+</body>
+</html>

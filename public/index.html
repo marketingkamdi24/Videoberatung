@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kamdi24 - Customer Support Call</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-fire"></i>
+                <span>kamdi24</span>
+            </div>
+            <div class="header-subtitle">Customer Support</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Initial Call Screen -->
+            <div id="start-screen" class="screen active">
+                <div class="call-card">
+                    <div class="call-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h1>Need Help?</h1>
+                    <p>Connect with our customer support team instantly via video or voice call. No registration needed!</p>
+                    
+                    <div class="call-options">
+                        <div class="input-group">
+                            <label for="customer-name">Your Name (optional)</label>
+                            <input type="text" id="customer-name" placeholder="Enter your name">
+                        </div>
+                        
+                        <div class="call-type-selector">
+                            <button class="call-type-btn active" data-type="video">
+                                <i class="fas fa-video"></i>
+                                <span>Video Call</span>
+                            </button>
+                            <button class="call-type-btn" data-type="audio">
+                                <i class="fas fa-phone"></i>
+                                <span>Voice Call</span>
+                            </button>
+                        </div>
+                        
+                        <button id="start-call-btn" class="primary-btn">
+                            <i class="fas fa-phone-alt"></i>
+                            <span>Start Call</span>
+                        </button>
+                    </div>
+                    
+                    <div class="info-text">
+                        <i class="fas fa-lock"></i>
+                        <span>Secure & encrypted connection</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Waiting Screen -->
+            <div id="waiting-screen" class="screen">
+                <div class="waiting-card">
+                    <div class="waiting-animation">
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring"></div>
+                        <div class="pulse-ring"></div>
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h2>Connecting you to an agent...</h2>
+                    <p id="queue-position">Please wait while we connect you to the next available agent.</p>
+                    <div class="estimated-time">
+                        <i class="fas fa-clock"></i>
+                        <span id="wait-time">Estimated wait: Calculating...</span>
+                    </div>
+                    <button id="cancel-call-btn" class="secondary-btn">
+                        <i class="fas fa-times"></i>
+                        <span>Cancel</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Call Screen -->
+            <div id="call-screen" class="screen">
+                <div class="call-container">
+                    <div class="video-container">
+                        <!-- Remote Video (Agent) -->
+                        <div class="video-wrapper remote-video-wrapper">
+                            <video id="remote-video" autoplay playsinline></video>
+                            <audio id="remote-audio" autoplay></audio>
+                            <div class="video-placeholder" id="remote-placeholder">
+                                <i class="fas fa-user"></i>
+                                <span id="agent-name">Agent</span>
+                            </div>
+                            <div class="video-label">
+                                <span id="agent-label">Agent</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Local Video (Customer) -->
+                        <div class="video-wrapper local-video-wrapper">
+                            <video id="local-video" autoplay playsinline muted></video>
+                            <div class="video-placeholder" id="local-placeholder">
+                                <i class="fas fa-user"></i>
+                                <span>You</span>
+                            </div>
+                            <div class="video-label">You</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Call Controls -->
+                    <div class="call-controls">
+                        <button id="toggle-video-btn" class="control-btn" title="Toggle Video">
+                            <i class="fas fa-video"></i>
+                        </button>
+                        <button id="toggle-audio-btn" class="control-btn" title="Toggle Audio">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button id="end-call-btn" class="control-btn end-call" title="End Call">
+                            <i class="fas fa-phone-slash"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Call Duration -->
+                    <div class="call-timer">
+                        <i class="fas fa-clock"></i>
+                        <span id="call-duration">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call Ended Screen -->
+            <div id="ended-screen" class="screen">
+                <div class="ended-card">
+                    <div class="ended-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <h2>Call Ended</h2>
+                    <p>Thank you for contacting kamdi24 customer support!</p>
+                    <div class="call-summary">
+                        <p><strong>Duration:</strong> <span id="final-duration">0:00</span></p>
+                    </div>
+                    <button id="new-call-btn" class="primary-btn">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>Start New Call</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2024 kamdi24. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Permission Modal -->
+    <div id="permission-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-icon">
+                <i class="fas fa-camera"></i>
+            </div>
+            <h3>Camera & Microphone Access</h3>
+            <p>To start a video call, please allow access to your camera and microphone when prompted by your browser.</p>
+            <button id="permission-ok-btn" class="primary-btn">
+                <span>Got it!</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="error-modal" class="modal">
+        <div class="modal-content error">
+            <div class="modal-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <h3 id="error-title">Error</h3>
+            <p id="error-message">An error occurred. Please try again.</p>
+            <button id="error-ok-btn" class="primary-btn">
+                <span>OK</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="js/customer.js"></script>
+</body>
+</html>

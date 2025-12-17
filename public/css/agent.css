@@ -1,0 +1,739 @@
+/* =====================================================
+   kamdi24 Video Call Service - Agent Dashboard Styles
+   ===================================================== */
+
+/* Agent Body */
+.agent-body {
+    background: #0f172a;
+}
+
+/* Agent App Layout */
+.agent-app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 260px;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+    z-index: 100;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.sidebar-header .logo {
+    font-size: 1.25rem;
+}
+
+.sidebar-header .badge {
+    background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem 0;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1rem 1.5rem;
+    color: var(--gray-color);
+    text-decoration: none;
+    transition: var(--transition);
+    border-left: 3px solid transparent;
+}
+
+.nav-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--white);
+}
+
+.nav-item.active {
+    background: rgba(231, 76, 60, 0.1);
+    color: var(--primary-color);
+    border-left-color: var(--primary-color);
+}
+
+.nav-item i {
+    width: 20px;
+    text-align: center;
+}
+
+.sidebar-footer {
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.agent-status-selector label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--gray-color);
+    margin-bottom: 0.5rem;
+}
+
+.agent-status-selector select {
+    width: 100%;
+    padding: 0.75rem;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: var(--border-radius);
+    color: var(--white);
+    font-family: inherit;
+    cursor: pointer;
+}
+
+.agent-status-selector select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Main Agent Content */
+.agent-main {
+    flex: 1;
+    margin-left: 260px;
+    padding: 2rem;
+    min-height: 100vh;
+}
+
+/* Agent Screens */
+.agent-screen {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.agent-screen.active {
+    display: block;
+}
+
+/* Login Screen */
+#login-screen {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: calc(100vh - 4rem);
+}
+
+#login-screen.active {
+    display: flex;
+}
+
+.login-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    max-width: 450px;
+    width: 100%;
+}
+
+.login-icon {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--white);
+}
+
+.login-card h1 {
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.login-card p {
+    color: var(--gray-color);
+    margin-bottom: 2rem;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+/* Dashboard Screen */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+}
+
+.dashboard-header h1 {
+    font-size: 1.75rem;
+}
+
+.agent-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.agent-name-display {
+    color: var(--gray-color);
+}
+
+.status-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.status-badge.available {
+    background: rgba(39, 174, 96, 0.2);
+    color: var(--success-color);
+}
+
+.status-badge.busy {
+    background: rgba(231, 76, 60, 0.2);
+    color: var(--danger-color);
+}
+
+.status-badge.away {
+    background: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: var(--transition);
+}
+
+.stat-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--border-radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+}
+
+.stat-icon.blue {
+    background: rgba(52, 152, 219, 0.2);
+    color: var(--secondary-color);
+}
+
+.stat-icon.green {
+    background: rgba(39, 174, 96, 0.2);
+    color: var(--success-color);
+}
+
+.stat-icon.orange {
+    background: rgba(243, 156, 18, 0.2);
+    color: var(--warning-color);
+}
+
+.stat-icon.purple {
+    background: rgba(155, 89, 182, 0.2);
+    color: #9b59b6;
+}
+
+.stat-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+}
+
+/* Queue Section */
+.queue-section {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.25rem;
+}
+
+.queue-count {
+    background: rgba(52, 152, 219, 0.2);
+    color: var(--secondary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.queue-list {
+    min-height: 200px;
+}
+
+.empty-queue {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    color: var(--gray-color);
+    gap: 1rem;
+}
+
+.empty-queue i {
+    font-size: 3rem;
+    opacity: 0.3;
+}
+
+.queue-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--border-radius);
+    margin-bottom: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.queue-item-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.queue-item-avatar {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--secondary-color), #2980b9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: var(--white);
+}
+
+.queue-item-details h4 {
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+}
+
+.queue-item-details span {
+    font-size: 0.8rem;
+    color: var(--gray-color);
+}
+
+.queue-item-time {
+    font-size: 0.85rem;
+    color: var(--gray-color);
+}
+
+/* Incoming Call Notification */
+.incoming-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    background: rgba(15, 23, 42, 0.98);
+    backdrop-filter: blur(20px);
+    border-radius: var(--border-radius-lg);
+    padding: 2.5rem;
+    border: 2px solid var(--success-color);
+    box-shadow: 0 0 50px rgba(39, 174, 96, 0.3);
+    animation: notificationPulse 2s ease infinite;
+}
+
+.incoming-notification.hidden {
+    display: none;
+}
+
+@keyframes notificationPulse {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(39, 174, 96, 0.3);
+    }
+    50% {
+        box-shadow: 0 0 60px rgba(39, 174, 96, 0.5);
+    }
+}
+
+.notification-content {
+    text-align: center;
+}
+
+.caller-avatar {
+    width: 100px;
+    height: 100px;
+    margin: 0 auto 1.5rem;
+    background: linear-gradient(135deg, var(--success-color), #2ecc71);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5rem;
+    color: var(--white);
+}
+
+.caller-avatar.pulse {
+    animation: avatarPulse 1s ease infinite;
+}
+
+@keyframes avatarPulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.caller-info h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+}
+
+.caller-info p {
+    font-size: 1.25rem;
+    color: var(--gray-color);
+    margin-bottom: 1rem;
+}
+
+.call-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(52, 152, 219, 0.2);
+    color: var(--secondary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    margin-bottom: 1.5rem;
+}
+
+.notification-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+.accept-btn,
+.decline-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 2rem;
+    border-radius: var(--border-radius);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    border: none;
+    font-family: inherit;
+}
+
+.accept-btn {
+    background: var(--success-color);
+    color: var(--white);
+}
+
+.accept-btn:hover {
+    background: #2ecc71;
+    transform: scale(1.05);
+}
+
+.decline-btn {
+    background: var(--danger-color);
+    color: var(--white);
+}
+
+.decline-btn:hover {
+    background: var(--primary-dark);
+    transform: scale(1.05);
+}
+
+/* Agent Call Screen */
+.call-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.call-info {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+}
+
+.call-info h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+}
+
+.call-timer-display {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(231, 76, 60, 0.2);
+    color: var(--primary-color);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.customer-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.customer-name {
+    font-size: 1.1rem;
+    color: var(--gray-color);
+}
+
+.agent-call-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.agent-video-grid {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: var(--black);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+}
+
+.agent-video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.agent-video-wrapper video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.agent-video-wrapper.small {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    width: 200px;
+    height: 150px;
+    border-radius: var(--border-radius);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+    box-shadow: var(--shadow-md);
+}
+
+.agent-video-wrapper.small .video-placeholder i {
+    font-size: 2rem;
+}
+
+.agent-video-wrapper.small .video-placeholder span {
+    font-size: 0.9rem;
+}
+
+.agent-video-wrapper.small .video-label {
+    bottom: 0.5rem;
+    left: 0.5rem;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.75rem;
+}
+
+/* Agent Call Controls */
+.agent-call-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+}
+
+/* Responsive for Agent Dashboard */
+@media (max-width: 1024px) {
+    .sidebar {
+        width: 80px;
+    }
+    
+    .sidebar-header .logo span,
+    .sidebar-header .badge,
+    .nav-item span,
+    .agent-status-selector label {
+        display: none;
+    }
+    
+    .sidebar-header {
+        justify-content: center;
+    }
+    
+    .nav-item {
+        justify-content: center;
+        padding: 1rem;
+    }
+    
+    .nav-item i {
+        width: auto;
+        font-size: 1.25rem;
+    }
+    
+    .agent-status-selector select {
+        text-align: center;
+    }
+    
+    .agent-main {
+        margin-left: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+    
+    .agent-main {
+        margin-left: 60px;
+        padding: 1rem;
+    }
+    
+    .dashboard-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .agent-video-wrapper.small {
+        width: 120px;
+        height: 90px;
+    }
+    
+    .notification-actions {
+        flex-direction: column;
+    }
+    
+    .accept-btn,
+    .decline-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .sidebar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        top: auto;
+        width: 100%;
+        height: 60px;
+        flex-direction: row;
+        border-right: none;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .sidebar-header,
+    .sidebar-footer {
+        display: none;
+    }
+    
+    .sidebar-nav {
+        display: flex;
+        width: 100%;
+        justify-content: space-around;
+        padding: 0;
+    }
+    
+    .nav-item {
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.75rem;
+        border-left: none;
+        border-top: 3px solid transparent;
+        font-size: 0.75rem;
+    }
+    
+    .nav-item.active {
+        border-left: none;
+        border-top-color: var(--primary-color);
+    }
+    
+    .nav-item span {
+        display: block;
+    }
+    
+    .agent-main {
+        margin-left: 0;
+        margin-bottom: 60px;
+    }
+}

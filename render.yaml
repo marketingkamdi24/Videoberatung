@@ -1,0 +1,16 @@
+# Render Blueprint Specification
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: kamdi24-video-call
+    env: node
+    region: frankfurt  # EU region for low latency
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/queue/status
+    envVars:
+      - key: NODE_ENV
+        value: production
+    autoDeploy: true
